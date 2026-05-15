@@ -1,73 +1,89 @@
-# React + TypeScript + Vite
+# Employee Management System (Full-Stack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional Full-Stack application built with **Spring Boot** and **React**, featuring secure **JWT Authentication**, CRUD operations, and advanced data handling (Pagination & Sorting).
 
-Currently, two official plugins are available:
+## 🎯 Objective
+To build a secure and scalable system for managing employee records, demonstrating proficiency in Spring Boot, JPA/Hibernate, MySQL, and modern Frontend development.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Technology Stack
+- **Backend:** Java 11+, Spring Boot, Spring Data JPA, Spring Security
+- **Frontend:** React, TypeScript, Vite, Framer Motion (Animations)
+- **Database:** MySQL
+- **Security:** JWT (JSON Web Tokens), BCrypt Password Hashing
+- **Build Tool:** Maven
+- **Testing:** JUnit 5, Mockito, Postman
 
-## React Compiler
+## ✨ Key Features
+- **User Management:** Secure Signup and Login with encrypted passwords.
+- **JWT Authorization:** Role-based access control to protect sensitive data.
+- **Employee CRUD:** Create, Read, Update, and Delete employee profiles.
+- **Advanced Listing:** Dynamic pagination and sorting for large datasets.
+- **Modern UI:** Responsive "Glass-morphism" design with smooth transitions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ How to Run Locally
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1. Database Setup (MySQL)
+1. Open your MySQL terminal or Workbench.
+2. Create the database:
+   ```sql
+   CREATE DATABASE employee_db;
+   ```
+3. Update `src/main/resources/application.properties` with your MySQL username and password.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 2. Start Backend
+1. Open a terminal in the project root.
+2. Run the command:
+   ```powershell
+   mvn spring-boot:run
+   ```
+   *The backend will start on `http://localhost:8080`.*
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 3. Start Frontend
+1. Open a new terminal in the `frontend` folder.
+2. Install dependencies:
+   ```powershell
+   npm install
+   ```
+3. Start the dev server:
+   ```powershell
+   npm run dev
+   ```
+   *The frontend will start on `http://localhost:5173`.*
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🧪 Testing
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### API Testing (Postman)
+- Use the provided `Postman_Collection.json` file.
+- It is pre-configured to handle the JWT token automatically after login.
+- **Flow:** `Signup` -> `Signin` -> `Manage Employees`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Unit Tests
+- **Repository Layer:** `EmployeeRepositoryTest.java` (JPA verification)
+- **Service Layer:** `EmployeeServiceTest.java` (Business logic verification)
+- Run tests using:
+  ```powershell
+  mvn test
+  ```
+
+---
+
+## 📋 API Endpoints
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| POST | `/api/auth/signup` | Public | Register a new user |
+| POST | `/api/auth/signin` | Public | Login and get JWT Token |
+| GET | `/api/employees` | Authenticated | List employees (Paginated) |
+| POST | `/api/employees` | Admin | Create new employee |
+| GET | `/api/employees/{id}` | Authenticated | Get employee by ID |
+| PUT | `/api/employees/{id}` | Admin | Update employee details |
+| DELETE | `/api/employees/{id}` | Admin | Delete an employee |
+
+---
+
+## 👨‍💻 Author
+**Samruddhi Kangude**  
+*Full-Stack Developer | Spring Boot & React Specialist*
