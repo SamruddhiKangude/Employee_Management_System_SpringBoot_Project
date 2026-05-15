@@ -24,13 +24,22 @@ To build a secure and scalable system for managing employee records, demonstrati
 
 ## 🛠️ How to Run Locally
 
-### 1. Database Setup (MySQL)
-1. Open your MySQL terminal or Workbench.
-2. Create the database:
+### 1. Database Setup (MySQL) (I have open MySQL in terminal)
+1. Open your MySQL terminal or Workbench. (I have open MySQL in terminal)
+   ```sql
+   mysql -u root -p
+   ```
+3. Create the database:
    ```sql
    CREATE DATABASE employee_db;
    ```
-3. Update `src/main/resources/application.properties` with your MySQL username and password.
+   ```sql
+   exit;
+   ```
+   ```powershell
+   mvn spring-boot:run
+   ```
+4. Update `src/main/resources/application.properties` with your MySQL username and password.
 
 ### 2. Start Backend
 1. Open a terminal in the project root.
@@ -42,11 +51,14 @@ To build a secure and scalable system for managing employee records, demonstrati
 
 ### 3. Start Frontend
 1. Open a new terminal in the `frontend` folder.
-2. Install dependencies:
+   ```powershell
+   cd frontend
+   ```
+3. Install dependencies:
    ```powershell
    npm install
    ```
-3. Start the dev server:
+4. Start the dev server:
    ```powershell
    npm run dev
    ```
