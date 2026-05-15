@@ -1,6 +1,6 @@
-# Employee Management System (Full-Stack)
+# Employee Management System (Full-Stack) - I have used Postman for Testing
 
-A professional Full-Stack application built with **Spring Boot** and **React**, featuring secure **JWT Authentication**, CRUD operations, and advanced data handling (Pagination & Sorting).
+Full-Stack application built with **Spring Boot** and **React**, featuring secure **JWT Authentication**, CRUD operations, and advanced data handling (Pagination & Sorting).
 
 ## 🎯 Objective
 To build a secure and scalable system for managing employee records, demonstrating proficiency in Spring Boot, JPA/Hibernate, MySQL, and modern Frontend development.
@@ -68,18 +68,10 @@ To build a secure and scalable system for managing employee records, demonstrati
 
 ## 🧪 Testing
 
-### API Testing (Postman)
+### API Testing (Postman) ( I have used Postman for Testing)
 - Use the provided `Postman_Collection.json` file.
 - It is pre-configured to handle the JWT token automatically after login.
 - **Flow:** `Signup` -> `Signin` -> `Manage Employees`.
-
-### Unit Tests
-- **Repository Layer:** `EmployeeRepositoryTest.java` (JPA verification)
-- **Service Layer:** `EmployeeServiceTest.java` (Business logic verification)
-- Run tests using:
-  ```powershell
-  mvn test
-  ```
 
 ---
 
@@ -98,4 +90,4 @@ To build a secure and scalable system for managing employee records, demonstrati
 
 ## 👨‍💻 Author
 **Samruddhi Kangude**  
-*Full-Stack Developer | Spring Boot & React Specialist*
+
